@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formato Bono — Hoja 1</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --header-bg: #1e293b;
+      --header-fg: #f8fafc;
+      --sub-bg: #e2e8f0;
+      --accent: #0f766e;
+      --text: #0f172a;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    button {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    button.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      vertical-align: middle;
+    }
+    .title-row td {
+      background: var(--header-bg);
+      color: var(--header-fg);
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 0.04em;
+    }
+    .col-head {
+      background: var(--sub-bg);
+      font-weight: 700;
+      text-align: center;
+    }
+    .bloque-cell, .persona-cell {
+      font-weight: 700;
+      text-align: center;
+      background: #f8fafc;
+    }
+    .concepto-cell {
+      font-weight: 500;
+      background: #ffffff;
+    }
+    .calc-cell {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      background: #f1f5f9;
+      font-weight: 600;
+    }
+    input.num-input {
+      width: 100%;
+      min-width: 90px;
+      border: 1px solid transparent;
+      background: #fffbeb;
+      border-radius: 6px;
+      padding: 5px 7px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    input.num-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #ffffff;
+    }
+    /* Quitar flechas por si el navegador aplica algún spinner */
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+      appearance: textfield;
+    }
+    .note {
+      margin-top: 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Estilos para impresión */
+    @media print {
+      @page {
+        size: landscape;
+        margin: 12mm;
+      }
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .container {
+        max-width: 100%;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 0;
+      }
+      .actions,
+      .note {
+        display: none !important;
+      }
+      h1 {
+        text-align: center;
+        margin-bottom: 12px;
+        font-size: 1.15rem;
+      }
+      .table-wrap {
+        overflow: visible;
+      }
+      table {
+        font-size: 0.85rem;
+      }
+      th, td {
+        border-color: #64748b;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      input.num-input {
+        background: transparent !important;
+        border: none !important;
+        padding: 0;
+      }
+      input.num-input::placeholder {
+        color: transparent;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="toolbar">
+      <h1>Formato Bono — Hoja 1</h1>
+      <div class="actions">
+        <button type="button" id="btn-print">Imprimir tabla</button>
+        <button type="button" id="btn-clear">Limpiar montos</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table id="bono-table">
+        <thead>
+          <tr class="title-row">
+            <td colspan="7">FORMATO BONO (SENDERO 1 – 3)</td>
+            <th class="col-head">SUMA</th>
+            <th class="col-head">EN POLIZA</th>
+            <th class="col-head">DIFERENCIA</th>
+          </tr>
+        </thead>
+        <tbody id="bono-body"></tbody>
+      </table>
+    </div>
+    <p class="note">
+      Fórmulas activas: <strong>SUMA</strong> = Braulio + Jorge · <strong>DIFERENCIA</strong> = SUMA − EN PÓLIZA.
+    </p>
+  </div>
+
+  <script>
+    const bloques = [
+      {
+        bloque: "SENDERO 1",
+        conceptos: ["MENSUALIDAD", "ATRASADOS", "PROMO"]
+      },
+      {
+        bloque: "SENDERO 2",
+        conceptos: ["MENSUALIDAD", "ATRASADOS", "PROMO"]
+      },
+      {
+        bloque: "SENDERO 3",
+        conceptos: ["MENSUALIDAD", "ATRASADOS", "PROMO"]
+      }
+    ];
+
+    const fmt = (n) => new Intl.NumberFormat("es-MX", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    }).format(n);
+
+    // Acepta números escritos manualmente (con o sin comas)
+    const parseMonto = (val) => {
+      if (!val) return 0;
+      const limpio = String(val).replace(/,/g, "").trim();
+      const num = parseFloat(limpio);
+      return Number.isFinite(num) ? num : 0;
+    };
+
+    // Da formato con comas de miles mientras el usuario escribe
+    function formatearInputEnVivo(input) {
+      let valor = input.value;
+      const cursorPos = input.selectionStart ?? valor.length;
+      const caracteresAntes = valor.slice(0, cursorPos).replace(/[^0-9.\-]/g, "").length;
+
+      // Permitir solo dígitos, un punto decimal y un signo negativo al inicio
+      const esNegativo = valor.trim().startsWith("-");
+      let limpio = valor.replace(/[^0-9.]/g, "");
+      const partes = limpio.split(".");
+      let parteEntera = partes[0];
+      const tieneDecimal = partes.length > 1;
+      const parteDecimal = tieneDecimal ? partes.slice(1).join("") : "";
+
+      if (parteEntera.length > 0) {
+        parteEntera = parteEntera.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      }
+
+      let formateado = (esNegativo ? "-" : "") + parteEntera;
+      if (tieneDecimal) {
+        formateado += "." + parteDecimal;
+      }
+
+      input.value = formateado;
+
+      // Restaurar posición aproximada del cursor
+      let nuevaPos = 0;
+      let contados = 0;
+      for (let i = 0; i < formateado.length; i++) {
+        if (contados >= caracteresAntes) break;
+        nuevaPos = i + 1;
+        if (formateado[i] !== ",") contados++;
+      }
+      input.setSelectionRange(nuevaPos, nuevaPos);
+    }
+
+    const tbody = document.getElementById("bono-body");
+
+    bloques.forEach((b, bIdx) => {
+      b.conceptos.forEach((concepto, cIdx) => {
+        const tr = document.createElement("tr");
+        tr.dataset.bloque = bIdx;
+        tr.dataset.concepto = cIdx;
+
+        if (cIdx === 0) {
+          const tdBloque = document.createElement("td");
+          tdBloque.rowSpan = 3;
+          tdBloque.className = "bloque-cell";
+          tdBloque.textContent = b.bloque;
+          tr.appendChild(tdBloque);
+
+          const tdBraulio = document.createElement("td");
+          tdBraulio.rowSpan = 3;
+          tdBraulio.className = "persona-cell";
+          tdBraulio.textContent = "BRAULIO";
+          tr.appendChild(tdBraulio);
+        }
+
+        const tdConceptoB = document.createElement("td");
+        tdConceptoB.className = "concepto-cell";
+        tdConceptoB.textContent = concepto;
+        tr.appendChild(tdConceptoB);
+
+        const tdMontoB = document.createElement("td");
+        tdMontoB.innerHTML = `<input type="text" inputmode="decimal" class="num-input monto-braulio" placeholder="" />`;
+        tr.appendChild(tdMontoB);
+
+        if (cIdx === 0) {
+          const tdJorge = document.createElement("td");
+          tdJorge.rowSpan = 3;
+          tdJorge.className = "persona-cell";
+          tdJorge.textContent = "JORGE";
+          tr.appendChild(tdJorge);
+        }
+
+        const tdConceptoJ = document.createElement("td");
+        tdConceptoJ.className = "concepto-cell";
+        tdConceptoJ.textContent = concepto;
+        tr.appendChild(tdConceptoJ);
+
+        const tdMontoJ = document.createElement("td");
+        tdMontoJ.innerHTML = `<input type="text" inputmode="decimal" class="num-input monto-jorge" placeholder="" />`;
+        tr.appendChild(tdMontoJ);
+
+        const tdSuma = document.createElement("td");
+        tdSuma.className = "calc-cell suma";
+        tdSuma.textContent = "0.00";
+        tr.appendChild(tdSuma);
+
+        const tdPoliza = document.createElement("td");
+        tdPoliza.innerHTML = `<input type="text" inputmode="decimal" class="num-input en-poliza" placeholder="" />`;
+        tr.appendChild(tdPoliza);
+
+        const tdDif = document.createElement("td");
+        tdDif.className = "calc-cell diferencia";
+        tdDif.textContent = "0.00";
+        tr.appendChild(tdDif);
+
+        tbody.appendChild(tr);
+      });
+    });
+
+    function recalcular() {
+      tbody.querySelectorAll("tr").forEach((tr) => {
+        const bVal = parseMonto(tr.querySelector(".monto-braulio")?.value);
+        const jVal = parseMonto(tr.querySelector(".monto-jorge")?.value);
+        const poliza = parseMonto(tr.querySelector(".en-poliza")?.value);
+        const suma = bVal + jVal;
+        const dif = suma - poliza;
+
+        tr.querySelector(".suma").textContent = fmt(suma);
+        tr.querySelector(".diferencia").textContent = fmt(dif);
+      });
+    }
+
+    tbody.addEventListener("input", (e) => {
+      if (e.target && e.target.classList.contains("num-input")) {
+        formatearInputEnVivo(e.target);
+      }
+      recalcular();
+    });
+
+    // Al salir del campo, si tiene valor numérico, asegurar 2 decimales y comas
+    tbody.addEventListener("blur", (e) => {
+      if (e.target && e.target.classList.contains("num-input")) {
+        const raw = e.target.value.trim();
+        if (raw !== "" && raw !== "-" && raw !== ".") {
+          e.target.value = fmt(parseMonto(raw));
+        } else {
+          e.target.value = "";
+        }
+        recalcular();
+      }
+    }, true);
+
+    document.getElementById("btn-print").addEventListener("click", () => {
+      window.print();
+    });
+
+    document.getElementById("btn-clear").addEventListener("click", () => {
+      tbody.querySelectorAll("input.num-input").forEach((inp) => (inp.value = ""));
+      recalcular();
+    });
+  </script>
+</body>
+</html>
